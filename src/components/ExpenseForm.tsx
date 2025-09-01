@@ -1,6 +1,36 @@
 import React, { useState } from 'react';
 import { Expense } from '../types';
 
+function createExpense(description: string, amount: number, date: string): Expense {
+  return {
+    id: Date.now().toString(),
+    description: description.trim(),
+    amount,
+    date,
+  };
+}
+
+function resetForm(
+  setDescription: React.Dispatch<React.SetStateAction<string>>,
+  setAmount: React.Dispatch<React.SetStateAction<number>>,
+  setDate: React.Dispatch<React.SetStateAction<string>>,
+  onCancel: () => void
+) {
+  setDescription('');
+  setAmount(0);
+  setDate('');
+  onCancel();
+}
+
+function validateExpense(description: string, amount: number, date: string): string | null {
+  if (!description.trim() || !amount || !date) {
+    return 'נא למלא את כל השדות';
+  }
+  if (amount <= 0) {
+    return 'הסכום חייב להיות גדול מאפס';
+  }
+  return null;
+}
 
 export default function ExpenseForm({
   onCancel,
@@ -12,20 +42,18 @@ export default function ExpenseForm({
   const [description, setDescription] = useState('');
   const [amount, setAmount] = useState<number>(0);
   const [date, setDate] = useState('');
+  const [error, setError] = useState<string | null>(null);
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const expense: Expense = {
-      id: Date.now().toString(),
-      description,
-      amount,
-      date,
-    };
-    onSave(expense);
-    setDescription('');
-    setAmount(0);
-    setDate('');
-    onCancel();
+    const validationError = validateExpense(description, amount, date);
+    if (validationError) {
+      setError(validationError);
+      return;
+    }
+    setError(null);
+    onSave(createExpense(description, amount, date));
+    resetForm(setDescription, setAmount, setDate, onCancel);
   }
 
   return (
@@ -34,6 +62,9 @@ export default function ExpenseForm({
       className="flex flex-col gap-4 p-4 bg-gray-50 rounded-xl shadow max-w-sm mx-auto"
       dir="rtl"
     >
+      {error && (
+        <div className="text-red-500 text-sm text-center">{error}</div>
+      )}
       {/* Name Input */}
       <input
         type="text"
@@ -81,7 +112,7 @@ export default function ExpenseForm({
               strokeLinejoin="round"
             />
           </svg>
-          שמורה
+          שמור
         </button>
         {/* Cancel Button */}
         <button
