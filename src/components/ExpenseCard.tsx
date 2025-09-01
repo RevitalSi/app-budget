@@ -6,13 +6,14 @@
 
 
 import React from 'react';
+import { Expense } from '../types';
 
-// ExpenseCard represents a single expense entry.
-// This is just a placeholder layout for now.
-export default function ExpenseCard() {
-    return (
-    <div className="border p-2 rounded-lg shadow">
-      <p>🚀 Example expense card</p>
+export default function ExpenseCard({ expense }: { expense: Expense }) {
+  return (
+    <div className="border p-2 rounded-lg shadow flex flex-col">
+      <span className="font-semibold">{expense.description}</span>
+      <span className="text-teal-600">₪{expense.amount}</span>
+      <span className="text-gray-500 text-sm">{expense.date}</span>
     </div>
-        );
-    }
+  );
+}

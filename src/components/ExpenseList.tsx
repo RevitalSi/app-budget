@@ -1,13 +1,14 @@
 import React from 'react';
+import ExpenseCard from './ExpenseCard';
+import { Expense } from '../types';
 
-import ExpenseCard from "@/components/ExpenseCard";
 
-export default function ExpenseList() {
+export default function ExpenseList({ expenses }: { expenses: Expense[] }) {
   return (
     <div className="space-y-2">
-      {/* Later we’ll map over real expenses */}
-      <ExpenseCard />
-      <ExpenseCard />
+      {expenses.map(expense => (
+        <ExpenseCard key={expense.id} expense={expense} />
+      ))}
     </div>
   );
 }

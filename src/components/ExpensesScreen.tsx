@@ -3,9 +3,11 @@
 import React, { useState } from 'react';
 import ExpenseForm from './ExpenseForm';
 import ExpenseList from './ExpenseList';
+import { Expense } from '../types';
 
 export default function ExpensesScreen() {
   const [showForm, setShowForm] = useState(false);
+  const [expenses, setExpenses] = useState<Expense[]>([]);
 
   function handleAddExpense() {
     setShowForm(true);
@@ -15,11 +17,18 @@ export default function ExpensesScreen() {
     setShowForm(false);
   }
 
+  function handleSave(expense: Expense) {
+    setExpenses(prev => [...prev, expense]);
+    setShowForm(false);
+  }
+
   return (
     <div className="p-4 max-w-xl mx-auto space-y-4 relative min-h-screen">
       <h1 className="text-2xl font-bold text-center">My Expenses</h1>
-      <ExpenseList />
-      {showForm && <ExpenseForm onCancel={handleCancel} />}
+      <ExpenseList expenses={expenses} />
+      {showForm && (
+        <ExpenseForm onCancel={handleCancel} onSave={handleSave} />
+      )}
 
       {/* Floating Action Button */}
       {!showForm && (
