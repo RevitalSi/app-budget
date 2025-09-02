@@ -23,7 +23,7 @@ function resetForm(
 }
 
 function validateExpense(description: string, amount: number, date: string): string | null {
-  if (!description.trim() || !amount || !date) {
+  if (!description.trim() || !date) {
     return 'נא למלא את כל השדות';
   }
   if (amount <= 0) {
